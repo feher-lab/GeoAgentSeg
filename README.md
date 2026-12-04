@@ -99,17 +99,19 @@ New anatomical targets are added through **declarative task specifications**, wi
 GeoAgentSeg is a model-independent framework, not a fixed segmentation network. Its API-based design lets new vision–language models plug in without task-specific retraining, while the geometric operators and anatomical constraints stay the same.
 
 ```mermaid
+%%{init: {"flowchart": {"htmlLabels": false, "padding": 18, "wrappingWidth": 400, "nodeSpacing": 40, "rankSpacing": 45}}}%%
 flowchart LR
-    A["Foundation Models<br/><b>14 models · 5 providers</b>"] --> B["Unified API Interface"]
+    A["Foundation Models
+14 models, 5 providers"] --> B["Unified API Interface"]
     B --> C["GeoAgentSeg"]
-    C --> D["Medical Image Segmentation<br/><b>no retraining</b>"]
+    C --> D["Medical Image Segmentation
+no retraining"]
 
     classDef agent fill:#DBEAFE,stroke:#2563EB,color:#1E40AF
     class C agent
 ```
 
 <sub>Model compatibility was evaluated on the maxillary sinus segmentation task.</sub>
-
 ## Data
 
 Evaluated on **CT · CBCT · MRI · X-ray · Echocardiography**.
