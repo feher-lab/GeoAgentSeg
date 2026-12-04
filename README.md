@@ -1,22 +1,38 @@
+
 <div align="center">
 
 # GeoAgentSeg
 
+### Training-Free Agentic Medical Image Segmentation
+
 **Segmentation by agentic selection: a training-free framework for medical image segmentation via constrained visual reasoning**
 
-*Author One, Author Two, Author Three*
+Yao Gao, ..., Balazs Feher
 
 [Paper](#) · [Method](#method) · [Results](#results) · [Data](#data) · [Citation](#citation)
 
+![Training](https://img.shields.io/badge/Training-Free-2563EB?style=flat-square)
+![Architecture](https://img.shields.io/badge/Architecture-Agentic-0891B2?style=flat-square)
+![Input](https://img.shields.io/badge/Input-Multimodal-7C3AED?style=flat-square)
+![Model](https://img.shields.io/badge/Model-Agnostic-059669?style=flat-square)
+
+*Geometry proposes. Intelligence selects. Constraints verify.*
+
 </div>
 
-> **Geometry proposes, a vision–language model selects, constraints verify.**
+---
 
-Instead of fitting a network to annotated masks, we split segmentation into two sub-problems. **Label-free geometric operators** list a hierarchy of candidate regions. A **general VLM** (no task-specific training) assigns them to target structures. A **deterministic controller** enforces anatomical constraints on every answer.
+## Overview
 
-| 🔧 Training-free | 🩻 8 imaging settings | 🔁 Model-swappable | 🔍 Auditable |
-|:---:|:---:|:---:|:---:|
-| no parameters fitted to masks | CT · CBCT · MRI · X-ray · Echo | 14 VLMs, no retraining | every decision logged |
+**GeoAgentSeg** is a training-free medical image segmentation framework that integrates geometric perception, multimodal reasoning, and deterministic anatomical constraints.
+
+Instead of learning segmentation from annotated masks, GeoAgentSeg reformulates segmentation as a constrained agentic selection problem.
+
+- **Training-free** — No task-specific training or parameter fitting to annotated masks.
+- **Multimodal** — Integrates medical images, geometric features, and anatomical knowledge.
+- **Agentic** — Enables visual reasoning, iterative inspection, and constrained decision-making.
+- **Model-agnostic** — Supports interchangeable foundation models through API-based integration.
+- **Auditable** — Records intermediate reasoning, decisions, and constraint execution.
 
 ---
 
@@ -24,200 +40,173 @@ Instead of fitting a network to annotated masks, we split segmentation into two 
 
 ```mermaid
 flowchart LR
-    IN["🖼️ Image<br/>2D / 3D"] --> S1
-    subgraph S1["① Candidate generation"]
-        direction TB
-        C1["Calibrate + window"] --> C2["Basins · trims<br/>planes · seeds"] --> C3["Forest of regions<br/>and parts"]
-    end
-    S1 -->|"candidates"| S2
-    subgraph S2["② VLM decision"]
-        direction TB
-        E1["Review sheets"] --> V{{"VLM"}}
-        E2["Feature table"] --> V
-        E3["Target text"] --> V
-    end
-    S2 -->|"ids + reason"| S3
-    subgraph S3["③ Constraint execution"]
-        direction TB
-        K1["Cardinality"] --> K2["Exclusivity"] --> K3["Part–whole"] --> K4["Position gates"]
-    end
-    S3 --> OUT["✅ Mask"]
-    SPEC[("Task spec θ")] -.-> S1 & S2 & S3
+    A["Medical Image"] --> B["Geometric Perception"]
+    B --> C["Agentic Reasoning"]
+    C --> D["Constraint Verification"]
+    D --> E["Segmentation"]
+
+    classDef geometry fill:#E2E8F0,stroke:#64748B,color:#334155
+    classDef agent fill:#DBEAFE,stroke:#2563EB,color:#1E40AF
+    classDef constraint fill:#E0F2FE,stroke:#0891B2,color:#155E75
+    classDef output fill:#DCFCE7,stroke:#16A34A,color:#166534
+
+    class B geometry
+    class C agent
+    class D constraint
+    class E output
 ```
 
-All anatomy lives in a declarative **task spec**. Operators, prompt and controller contain no structure-specific code.
+**01 — Geometric Perception**
 
-<table>
-<tr>
-<th width="50%">Hierarchical candidates</th>
-<th width="50%">Controlled decision</th>
-</tr>
-<tr>
-<td>
+Generate hierarchical candidate regions using label-free geometric operators.
 
-```mermaid
-flowchart TB
-    F["Foreground"] --> R7["#7 · 360 mL"]
-    F --> R22["#22 · 333 mL"]
-    F --> R1["#1"]
-    R7 --> P26["#26 · 57 mL<br/>part of #7"]
-    R7 --> P2["…"]
-    style P26 fill:#d4edda,stroke:#28a745,stroke-width:2px
-    style R7 fill:#f8d7da,stroke:#dc3545
-    style R22 fill:#f8d7da,stroke:#dc3545
-    style R1 fill:#f8d7da,stroke:#dc3545
-```
+**02 — Agentic Reasoning**
 
-<sub>BRATS_027: the rules picked the red regions (Dice 0.12). The VLM picked part #26 (Dice 0.90). A region and its own part can never be selected together.</sub>
+Identify anatomical targets through multimodal reasoning over medical images, spatial features, and anatomical descriptions.
 
-</td>
-<td>
+**03 — Constraint Verification**
 
-```mermaid
-flowchart TB
-    A["VLM answer"] --> T{"low confidence<br/>or needs views?"}
-    T -->|yes| B["Second look<br/>3 planes"] --> P
-    T -->|no| P{"Valid?"}
-    P -->|no| D["Rule default"]
-    P -->|yes| E["Veto gates +<br/>complete omitted"]
-    E --> M["Mask + record"]
-```
+Enforce anatomical consistency through deterministic constraints, iterative inspection, and controlled refinement.
 
-<sub>All five policies (random, rules, blind, VLM, oracle) pass through the same controller.</sub>
-
-</td>
-</tr>
-</table>
-
-### Error decomposition
-
-Every policy works on the same candidates, so the error splits cleanly:
-
-$$1 - Q(\pi) = \underbrace{1 - Q(\pi_{\text{ref}})}_{\text{representation gap}} + \underbrace{Q(\pi_{\text{ref}}) - Q(\pi)}_{\text{selection gap}}, \qquad \eta(\pi) = \frac{Q(\pi) - Q(\pi_{\text{rand}})}{Q(\pi_{\text{ref}}) - Q(\pi_{\text{rand}})}$$
-
-```mermaid
-pie showData
-    title GPT-6.1-sol: where the Dice goes (pooled)
-    "Achieved Dice" : 0.709
-    "Selection gap" : 0.031
-    "Representation gap" : 0.260
-```
-
-**The remaining error lies mostly in the candidates, not in the selection.**
+New anatomical targets can be introduced through declarative task specifications without retraining the underlying foundation model.
 
 ---
 
 ## Results
 
-**11 tasks · 21 targets · 8 imaging settings · 212 scored test cases**
+<div align="center">
 
-```mermaid
-xychart-beta
-    title "Mean Dice, 403 target–case pairs"
-    x-axis ["Random", "DeepSeek", "Rules", "GPT no-img", "GPT-6.1-sol", "Oracle"]
-    y-axis "Dice" 0 --> 0.8
-    bar [0.199, 0.517, 0.586, 0.643, 0.709, 0.740]
-```
+| Tasks | Anatomical Targets | Imaging Settings | Test Cases |
+|:---:|:---:|:---:|:---:|
+| **11** | **21** | **8** | **212** |
 
-| | Rules | **GPT-6.1-sol** | Oracle |
-|---|:---:|:---:|:---:|
-| Mean Dice | 0.586 | **0.709** | 0.740 |
-| Median selection efficiency η | 0.79 | **0.97** | 1.00 |
-| Median HD95 (mm) | 24.9 | **14.1** | 13.1 |
-| Targets improved vs rules | – | **19 / 21** (0 worse) | – |
+</div>
 
-- **+0.123 Dice** over rules (95% CI 0.097–0.151).
-- **Images matter where position is ambiguous.** They added +0.17 for cardiac blood pools and +0.004 for abdominal organs.
-- **Model capability matters.** A weaker VLM fell below rules (−0.068) through well-formed but wrong answers, such as swapped kidney labels.
+### General Medical Image Segmentation
 
-<details>
-<summary><b>Task suite</b> (11 tasks)</summary>
+| Method | Mean Dice ↑ |
+|:---|:---:|
+| Random selection | 0.199 |
+| Rule-based selection | 0.586 |
+| Text-only reasoning | 0.643 |
+| **GeoAgentSeg** | **0.709** |
+| Reference oracle | 0.740 |
 
-| Task | Dataset | Imaging | Targets |
-|---|---|---|---|
-| Nasal cavity / airway | NasalSeg | CT | L/R nasal cavity, pharynx |
-| Pharyngeal airway | ToothFairy3 | CBCT | pharynx |
-| Lungs + trachea | TotalSegmentator | CT | L/R lung, trachea |
-| Lung fields | Montgomery | X-ray | L/R lung field |
-| COVID-19 infection | COVID-19-CT-Seg | CT | infection |
-| Brain tumour | MSD Brain | FLAIR MRI | whole tumour |
-| Kidneys + spleen | CHAOS | T2 MRI | L/R kidney, spleen |
-| LV + LA | CAMUS | Echo | LV, LA |
-| LV + RV | ACDC | Cine MRI | LV, RV |
-| Left atrium | MSD Heart | 3D MRI | LA |
+GeoAgentSeg achieves a **12.3 percentage-point improvement** over rule-based selection, with a median selection efficiency of **97%**.
 
-</details>
+### Maxillary Sinus Segmentation
 
-### Maxillary sinus (SinusAgent)
+| Method | Training Scans | Dice ↑ |
+|:---|:---:|:---:|
+| nnU-Net | 5 | 0.939 |
+| nnU-Net | 20 | 0.945 |
+| **SinusAgent (GeoAgentSeg)** | **0** | **0.945** |
+| nnU-Net | 52 | 0.957 |
+| nnU-Net | 104 | 0.963 |
 
-```mermaid
-flowchart LR
-    A["Candidates"] --> B["Identify"]:::m --> C["Side check"]:::c --> D["Lobe pruning"]:::m --> E["Ostium gate<br/>locator → critic"]:::m --> F["Refine<br/>1-mm shell"]:::c --> G["Final review"]:::m
-    classDef m fill:#cfe2ff,stroke:#0d6efd,stroke-width:2px
-    classDef c fill:#e2e3e5,stroke:#41464b
-```
-
-<sub>Blue: model decisions · Grey: deterministic checks</sub>
-
-```mermaid
-xychart-beta
-    title "Dice on 19 leak-free scans vs training scans"
-    x-axis ["nnU-Net 5", "nnU-Net 10", "nnU-Net 20", "SinusAgent 0", "nnU-Net 52", "nnU-Net 104"]
-    y-axis "Dice" 0.93 --> 0.97
-    bar [0.939, 0.941, 0.945, 0.945, 0.957, 0.963]
-```
-
-With **zero training scans**, SinusAgent matches nnU-Net trained on 20 scans. Across 14 VLMs from five providers, Dice ranges from 0.787 to 0.944. Networks trained on 52 or more scans remain more accurate.
+Without task-specific training, SinusAgent achieves segmentation accuracy comparable to nnU-Net trained on 20 scans.
 
 ---
 
-## Usage
+## Model Compatibility
 
-> ⚠️ Code, task specs and per-decision logs will be released upon publication. The commands below are placeholders.
+GeoAgentSeg is designed as a model-independent framework rather than a fixed segmentation network.
 
-```bash
-git clone https://github.com/<org>/GeoAgentSeg.git && cd GeoAgentSeg
-pip install -e .
-export OPENAI_API_KEY=...        # any supported VLM provider
+Its API-based architecture enables the integration of emerging vision–language models without task-specific retraining.
 
-python -m geoagentseg.run --task brain_tumour --policy vlm --model gpt-6.1-sol
-python -m geoagentseg.evaluate --task left_atrium --policies all
+```mermaid
+flowchart LR
+    A["Foundation Models"] --> B["Unified API Interface"]
+    B --> C["GeoAgentSeg"]
+    C --> D["Medical Image Segmentation"]
+
+    classDef agent fill:#DBEAFE,stroke:#2563EB,color:#1E40AF
+    class C agent
 ```
 
-A new structure needs only a spec (illustrative):
+<div align="center">
 
-```yaml
-task: brain_tumour
-window: [l, u]
-generator: { operator: basins, split: two_level }
-targets:
-  tumour:
-    description: "Bright FLAIR signal of a glioma with its oedema, not the bright rim at the brain surface."
-    max_parts: 3
-    gates: { volume_ml: [min, max] }
-```
+| Foundation Models | Providers | Task-specific Retraining |
+|:---:|:---:|:---:|
+| **14** | **5** | **None** |
 
-## When to use
+<sub>Model compatibility evaluated on the maxillary sinus segmentation task.</sub>
 
-| ✅ Good fit | ❌ Poor fit |
-|---|---|
-| Geometric operators can enumerate the target | No candidate contains the true boundary |
-| Few or no annotations available | Large annotated sets exist |
-| Reviewable initial masks are needed | Clinical use (this is a research tool) |
+</div>
+
+The framework can benefit from advances in foundation models while retaining its geometric operators and anatomical constraints.
+
+---
 
 ## Data
 
-All datasets are public: [NasalSeg](https://doi.org/10.5281/zenodo.13893419) · [ToothFairy3](https://toothfairy3.grand-challenge.org/) · [TotalSegmentator](https://doi.org/10.5281/zenodo.10047263) · Montgomery CXR · [COVID-19-CT-Seg](https://doi.org/10.5281/zenodo.3757476) · [MSD](http://medicaldecathlon.com/) · [CHAOS](https://doi.org/10.5281/zenodo.3362844) · CAMUS · ACDC. ToothFairy3 and CHAOS are non-commercial (CC BY-NC-SA).
+GeoAgentSeg is evaluated across multiple medical imaging modalities.
+
+<div align="center">
+
+**CT · CBCT · MRI · X-ray · Echocardiography**
+
+</div>
+
+<details>
+<summary><b>Public evaluation datasets</b></summary>
+
+<br>
+
+| Dataset | Modality |
+|:---|:---|
+| [NasalSeg](https://doi.org/10.5281/zenodo.13893419) | CT |
+| [ToothFairy3](https://toothfairy3.grand-challenge.org/) | CBCT |
+| [TotalSegmentator](https://doi.org/10.5281/zenodo.10047263) | CT |
+| Montgomery CXR | X-ray |
+| [COVID-19-CT-Seg](https://doi.org/10.5281/zenodo.3757476) | CT |
+| [Medical Segmentation Decathlon](http://medicaldecathlon.com/) | MRI |
+| [CHAOS](https://doi.org/10.5281/zenodo.3362844) | MRI |
+| CAMUS | Echocardiography |
+| ACDC | Cardiac MRI |
+
+Dataset access and use are subject to their respective licenses.
+
+</details>
+
+---
+
+## Availability
+
+The source code, anatomical task specifications, evaluation protocols, and decision logs will be released upon publication.
+
+- [ ] Core segmentation framework
+- [ ] Anatomical task specifications
+- [ ] Foundation model integration
+- [ ] Evaluation and benchmarking
+- [ ] Reproducibility documentation
+
+GeoAgentSeg is currently intended for research use only and is not validated for clinical deployment.
+
+---
 
 ## Citation
 
+If you find GeoAgentSeg useful in your research, please consider citing our work.
+
 ```bibtex
-@article{geoagentseg,
-  title  = {Segmentation by agentic selection: a training-free framework for medical
-            image segmentation via constrained visual reasoning},
-  author = {One, Author and Two, Author and Three, Author},
-  year   = {TBD}
+@article{gao_geoagentseg,
+  title   = {Segmentation by agentic selection:
+             a training-free framework for medical
+             image segmentation via constrained visual reasoning},
+  author  = {Gao, Yao and others},
+  year    = {TBD}
 }
 ```
 
-**License:** TBD
+---
+
+<div align="center">
+
+**GeoAgentSeg**
+
+### From Learning Segmentation to Reasoning Segmentation.
+
+*Built for the evolving era of multimodal intelligence.*
+
+</div>
