@@ -31,11 +31,15 @@ Yao Gao, ..., Balazs Feher
 ## Method
 
 ```mermaid
+%%{init: {"flowchart": {"htmlLabels": false, "padding": 18, "wrappingWidth": 400, "nodeSpacing": 40, "rankSpacing": 45}}}%%
 flowchart LR
-    A["🩻 Medical Image"] --> B["① Geometric Perception<br/><small>hierarchical candidates</small>"]
-    B --> C["② Agentic Reasoning<br/><small>VLM selects targets</small>"]
-    C --> D["③ Constraint Verification<br/><small>deterministic checks</small>"]
-    D --> E["✅ Segmentation"]
+    A["Medical Image"] --> B["1. Geometric Perception
+hierarchical candidates"]
+    B --> C["2. Agentic Reasoning
+VLM selects targets"]
+    C --> D["3. Constraint Verification
+deterministic checks"]
+    D --> E["Segmentation"]
     S[("Task Specification")] -.-> B & C & D
 
     classDef geometry fill:#E2E8F0,stroke:#64748B,color:#334155
@@ -51,7 +55,7 @@ flowchart LR
     class S spec
 ```
 
-| ① Geometric Perception | ② Agentic Reasoning | ③ Constraint Verification |
+| 1. Geometric Perception | 2. Agentic Reasoning | 3. Constraint Verification |
 |:---|:---|:---|
 | Label-free geometric operators generate a hierarchy of candidate regions and their parts. | A vision–language model identifies targets by reasoning over images, spatial features and anatomical descriptions. | Deterministic constraints, iterative inspection and controlled refinement keep every answer anatomically consistent. |
 
