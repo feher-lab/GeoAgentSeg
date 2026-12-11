@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "refinement_agents": [
+    {
+      "id": "boundary",
+      "kind": "boundary",
+      "enabled": true
+    },
+    {
+      "id": "medial_wall_specialist",
+      "kind": "custom",
+      "enabled": false,
+      "prompt_file": "prompts/medial_wall.txt"
+    },
+    {
+      "id": "coordinator",
+      "kind": "coordinator",
+      "enabled": true
+    }
+  ]
+}

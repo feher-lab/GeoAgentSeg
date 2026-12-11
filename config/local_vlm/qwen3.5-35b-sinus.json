@@ -1,0 +1,13 @@
+{
+  "provider": "ollama",
+  "api_format": "chat-completions",
+  "base_url": "http://127.0.0.1:11434/v1",
+  "model": "qwen3.5-35b-sinus",
+  "json_mode": false,
+  "timeout": 900,
+  "max_images": 4,
+  "max_image_side": 1344,
+  "extra_body": {
+    "reasoning_effort": "none"
+  }
+}

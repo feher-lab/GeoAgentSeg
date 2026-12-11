@@ -1,0 +1,9 @@
+{
+  "provider": "vllm",
+  "api_format": "chat-completions",
+  "base_url": "http://127.0.0.1:8000/v1",
+  "model": "填写 vLLM 加载的模型名",
+  "json_mode": true,
+  "timeout": 600,
+  "max_images": 8
+}

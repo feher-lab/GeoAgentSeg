@@ -1,0 +1,9 @@
+{
+  "provider": "openai",
+  "api_format": "chat-completions",
+  "base_url": "https://api.openai.com/v1",
+  "model": "填写视觉模型ID",
+  "api_key_file": "keys/openai.txt",
+  "json_mode": true,
+  "timeout": 180
+}

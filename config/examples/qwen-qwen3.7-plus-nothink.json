@@ -1,0 +1,12 @@
+{
+  "provider": "qwen",
+  "api_format": "chat-completions",
+  "base_url": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+  "api_key_file": "keys/qwen.txt",
+  "json_mode": false,
+  "model": "qwen3.7-plus",
+  "timeout": 300,
+  "extra_body": {
+    "enable_thinking": false
+  }
+}

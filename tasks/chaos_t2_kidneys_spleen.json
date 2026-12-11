@@ -1,0 +1,121 @@
+{
+  "name": "mr_t2_kidneys_spleen",
+  "title": "Abdominal MRI (T2-SPIR): right kidney, left kidney and spleen",
+  "modality": "MR",
+  "material": "T2-bright organ",
+  "targets": [
+    {
+      "name": "kidney_right",
+      "label": 2,
+      "structure": "kidney_right",
+      "max_parts": 3,
+      "description": "the patient's RIGHT KIDNEY: the bean-shaped bright organ beside the spine on the patient's right, below the liver.",
+      "prior": {
+        "gates": {
+          "right_mm": [
+            25.0,
+            140.0
+          ],
+          "volume_ml": [
+            20.0,
+            400.0
+          ],
+          "ap": [
+            null,
+            0.6
+          ]
+        },
+        "score": {
+          "log_volume": 1.0
+        },
+        "max_mirror_mm": 50.0,
+        "min_mirror_volume_ratio": 0.3
+      }
+    },
+    {
+      "name": "kidney_left",
+      "label": 3,
+      "structure": "kidney_left",
+      "max_parts": 3,
+      "description": "the patient's LEFT KIDNEY: the bean-shaped bright organ beside the spine on the patient's left, below the spleen.",
+      "prior": {
+        "gates": {
+          "left_mm": [
+            25.0,
+            140.0
+          ],
+          "volume_ml": [
+            20.0,
+            400.0
+          ],
+          "ap": [
+            null,
+            0.6
+          ]
+        },
+        "score": {
+          "log_volume": 1.0
+        },
+        "mirror_of": "kidney_right",
+        "max_mirror_mm": 50.0,
+        "min_mirror_volume_ratio": 0.3
+      }
+    },
+    {
+      "name": "spleen",
+      "label": 4,
+      "structure": "spleen",
+      "max_parts": 1,
+      "description": "the SPLEEN: the crescent-shaped organ high in the left upper abdomen, against the left diaphragm and ribs, above and lateral to the left kidney.",
+      "prior": {
+        "gates": {
+          "left_mm": [
+            50.0,
+            null
+          ],
+          "volume_ml": [
+            20.0,
+            1000.0
+          ]
+        },
+        "score": {
+          "log_volume": 1.0,
+          "si": 2.0
+        }
+      }
+    }
+  ],
+  "window": {
+    "low": 650.0,
+    "high": 3000.0,
+    "calibrate": "percentile",
+    "tone": "bright"
+  },
+  "proposer": {
+    "operator": "basins",
+    "grid_mm": 2.0,
+    "core_mm": 5.0,
+    "merge_ratio": 0.8,
+    "min_ml": 3.0,
+    "max_ml": 1500.0,
+    "min_extent_mm": 10.0,
+    "exterior": "none",
+    "max_candidates": 30,
+    "split_min_ml": 250,
+    "split_core_mm": 12
+  },
+  "exclude": [
+    "the spinal canal (bright cerebrospinal fluid)",
+    "the gallbladder",
+    "fluid in the stomach or bowel",
+    "the renal pelvis of the other kidney",
+    "subcutaneous fat"
+  ],
+  "primary_plane": "coronal",
+  "display_window": [
+    0.0,
+    1100.0
+  ],
+  "view_note": "Coronal T2: fluid is very bright; the kidneys are the paired organs either side of the spine, the spleen lies above the left kidney under the diaphragm.",
+  "notes": "CHAOS MR T2-SPIR (20 cases). Rules tuned on t2_1 and t2_3. Two-level options (split_min_ml): the left kidney often touches the spleen and is offered both as part of the joined region and as its own parts."
+}

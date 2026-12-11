@@ -1,0 +1,89 @@
+{
+  "name": "echo_lv_la",
+  "title": "Apical echocardiogram (2- or 4-chamber): left ventricular cavity and left atrium",
+  "modality": "US",
+  "material": "dark (echo-free) blood pool",
+  "targets": [
+    {
+      "name": "lv_cavity",
+      "label": 1,
+      "structure": "lv_cavity",
+      "max_parts": 2,
+      "description": "the LEFT VENTRICULAR CAVITY: the large dark blood pool in the upper part of the sector, below the apex at the top and bounded by the bright myocardium, down to the mitral valve. Select every candidate that is part of it.",
+      "prior": {
+        "gates": {
+          "volume_ml": [
+            0.8,
+            null
+          ],
+          "ap": [
+            0.35,
+            null
+          ]
+        },
+        "score": {
+          "log_volume": 1.0,
+          "ap": 1.0
+        }
+      }
+    },
+    {
+      "name": "left_atrium",
+      "label": 3,
+      "structure": "left_atrium",
+      "max_parts": 2,
+      "description": "the LEFT ATRIUM: the dark blood pool BELOW the mitral valve, at the far (bottom) end of the sector, under the left ventricle. Select every candidate that is part of it.",
+      "prior": {
+        "gates": {
+          "volume_ml": [
+            0.3,
+            null
+          ],
+          "ap": [
+            null,
+            0.5
+          ]
+        },
+        "score": {
+          "log_volume": 1.0,
+          "ap": -1.0
+        }
+      }
+    }
+  ],
+  "window": {
+    "low": -1000.0,
+    "high": 460.0,
+    "calibrate": "percentile",
+    "tone": "dark"
+  },
+  "proposer": {
+    "operator": "basins",
+    "grid_mm": 0.6,
+    "core_mm": 3.0,
+    "merge_ratio": 0.6,
+    "min_ml": 0.1,
+    "max_ml": 15.0,
+    "min_extent_mm": 6.0,
+    "exterior": "field_of_view",
+    "max_candidates": 30,
+    "split_min_ml": 1.0,
+    "split_core_mm": 3.0,
+    "split_window": [
+      -1000.0,
+      250.0
+    ]
+  },
+  "exclude": [
+    "the right ventricle or right atrium (4-chamber view: on the image left)",
+    "dark noise outside the heart",
+    "the area outside the ultrasound sector"
+  ],
+  "primary_plane": "image",
+  "display_window": [
+    0.0,
+    1000.0
+  ],
+  "view_note": "Apical view: the probe is at the top tip of the sector, so the LV apex is at the top and the atria are at the bottom; the mitral valve separates the LV (above) from the LA (below).",
+  "notes": "CAMUS. Rules tuned on patient0001_2CH_ED, patient0002_4CH_ED, patient0003_2CH_ES. Two-level options: a loose window (blood pools of bright images) whose regions are also offered cut with the strict window."
+}

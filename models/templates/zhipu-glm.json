@@ -1,0 +1,9 @@
+{
+  "provider": "zhipu",
+  "api_format": "chat-completions",
+  "base_url": "https://open.bigmodel.cn/api/paas/v4",
+  "model": "填写视觉模型ID",
+  "api_key_file": "keys/zhipu.txt",
+  "json_mode": false,
+  "timeout": 180
+}

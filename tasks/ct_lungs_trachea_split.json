@@ -1,0 +1,126 @@
+{
+  "name": "ct_lungs_trachea_split",
+  "title": "Chest CT lungs and trachea (two-level options: airway cut out of a joined lung)",
+  "modality": "CT",
+  "material": "air region",
+  "targets": [
+    {
+      "name": "trachea",
+      "label": 3,
+      "structure": "trachea",
+      "max_parts": 2,
+      "description": "the trachea with the start of the main bronchi: a midline air tube running from the top of the scan down to the carina. Where the trachea is joined to a lung in one candidate, select the airway PART instead of the whole.",
+      "prior": {
+        "gates": {
+          "lateral_mm": [
+            null,
+            25.0
+          ],
+          "volume_ml": [
+            3.0,
+            150.0
+          ],
+          "elongation_z": [
+            1.2,
+            null
+          ]
+        },
+        "score": {
+          "elongation_z": 1.0,
+          "lateral_mm": -0.1
+        }
+      }
+    },
+    {
+      "name": "left_lung",
+      "label": 1,
+      "structure": "lung_left",
+      "max_parts": 6,
+      "description": "the aerated PATIENT LEFT lung. Vessels and fissures can split one lung into several candidates: select every candidate that is part of this lung.",
+      "prior": {
+        "gates": {
+          "left_mm": [
+            25.0,
+            null
+          ],
+          "volume_ml": [
+            30.0,
+            null
+          ]
+        },
+        "veto": {
+          "left_mm": [
+            0.0,
+            null
+          ]
+        },
+        "score": {
+          "log_volume": 1.0
+        }
+      }
+    },
+    {
+      "name": "right_lung",
+      "label": 2,
+      "structure": "lung_right",
+      "max_parts": 6,
+      "description": "the aerated PATIENT RIGHT lung. Vessels and fissures can split one lung into several candidates: select every candidate that is part of this lung.",
+      "prior": {
+        "gates": {
+          "right_mm": [
+            25.0,
+            null
+          ],
+          "volume_ml": [
+            30.0,
+            null
+          ]
+        },
+        "veto": {
+          "right_mm": [
+            0.0,
+            null
+          ]
+        },
+        "score": {
+          "log_volume": 1.0
+        }
+      }
+    }
+  ],
+  "window": {
+    "low": -1200.0,
+    "high": -400.0
+  },
+  "proposer": {
+    "operator": "basins",
+    "grid_mm": 2.5,
+    "core_mm": 6.0,
+    "merge_ratio": 0.8,
+    "min_ml": 3.0,
+    "max_ml": 6000.0,
+    "min_extent_mm": 8.0,
+    "exterior": "envelope",
+    "envelope_close_mm": 6.0,
+    "max_candidates": 40,
+    "split_min_ml": 500.0,
+    "split_core_mm": 2.5,
+    "split_window": [
+      -2000.0,
+      -960.0
+    ],
+    "split_rest_core_mm": 10.0
+  },
+  "exclude": [
+    "air outside the body",
+    "air in the stomach or bowel",
+    "the oesophagus"
+  ],
+  "primary_plane": "coronal",
+  "display_window": [
+    -1100.0,
+    300.0
+  ],
+  "view_note": "Coronal landmarks: the trachea is the midline tube that divides at the carina; each lung fills one side of the chest above the diaphragm.",
+  "notes": "chest_lungs_trachea with three-level options: large air regions are also offered cut into pure-air (< -960 HU) airway parts and the remaining lung, and a remaining piece that holds both lungs (touching at the anterior junction) is cut once more into basins (core 10 mm). Tuned on TotalSegmentator s0344, s1082, s1267."
+}

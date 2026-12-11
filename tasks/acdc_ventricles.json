@@ -1,0 +1,93 @@
+{
+  "name": "cine_mr_ventricles",
+  "title": "Cardiac cine MRI (short-axis stack): left and right ventricular cavities",
+  "modality": "MR",
+  "material": "bright blood pool",
+  "targets": [
+    {
+      "name": "lv_cavity",
+      "label": 3,
+      "structure": "lv_cavity",
+      "max_parts": 1,
+      "description": "the LEFT VENTRICULAR CAVITY: the round bright blood pool enclosed by the thick dark ring of the LV myocardium, through all short-axis slices from base to apex.",
+      "prior": {
+        "gates": {
+          "volume_ml": [
+            20.0,
+            500.0
+          ],
+          "x_mm": [
+            -40.0,
+            40.0
+          ],
+          "ap": [
+            0.3,
+            0.7
+          ]
+        },
+        "score": {
+          "mean_hu": 0.01,
+          "log_volume": 1.0
+        }
+      }
+    },
+    {
+      "name": "rv_cavity",
+      "label": 1,
+      "structure": "rv_cavity",
+      "max_parts": 1,
+      "description": "the RIGHT VENTRICULAR CAVITY: the crescent-shaped bright blood pool wrapped around one side of the LV, with a thin wall, next to the interventricular septum.",
+      "prior": {
+        "gates": {
+          "volume_ml": [
+            10.0,
+            400.0
+          ],
+          "x_mm": [
+            20.0,
+            100.0
+          ],
+          "ap": [
+            0.25,
+            0.65
+          ]
+        },
+        "score": {
+          "log_volume": 1.0
+        }
+      }
+    }
+  ],
+  "window": {
+    "low": 470.0,
+    "high": 3000.0,
+    "calibrate": "percentile",
+    "tone": "bright"
+  },
+  "proposer": {
+    "operator": "basins",
+    "grid_mm": 1.5,
+    "core_mm": 4.0,
+    "merge_ratio": 0.7,
+    "min_ml": 2.0,
+    "max_ml": 500.0,
+    "min_extent_mm": 8.0,
+    "exterior": "none",
+    "max_candidates": 30,
+    "split_min_ml": 100,
+    "split_core_mm": 8.0
+  },
+  "exclude": [
+    "the left or right atrium",
+    "the aorta or pulmonary artery",
+    "bright fat of the chest wall or pericardium",
+    "the liver or stomach"
+  ],
+  "primary_plane": "axial",
+  "display_window": [
+    0.0,
+    1000.0
+  ],
+  "view_note": "The slices are short-axis cuts through the heart (not true axial): the LV is the round cavity with a thick dark wall, the RV the crescent beside it.",
+  "notes": "ACDC. Slices are 5-10 mm apart. Rules tuned on patient001_ED, patient002_ED, patient049_ED. Position gates assume the usual ACDC orientation (heart near the image centre, RV towards +x of the LV). Two-level options: a joined LV + RV blood pool is also offered cut at the septum."
+}

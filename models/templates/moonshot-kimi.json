@@ -1,0 +1,9 @@
+{
+  "provider": "moonshot",
+  "api_format": "chat-completions",
+  "base_url": "https://api.moonshot.cn/v1",
+  "model": "填写视觉模型ID",
+  "api_key_file": "keys/moonshot.txt",
+  "json_mode": false,
+  "timeout": 180
+}

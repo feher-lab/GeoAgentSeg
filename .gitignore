@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.venv/
+.venv-*/
+
+# Secrets: API keys and local model configurations are never committed
+keys/
+.env
+*.local.json
+models/*.json
+config/api.local.json
+config/profiles/
+config/accounts.json
+accounts_to_distribute.csv
+config/doctor_memory/
+config/model_catalog.cache.json
+config/.*.tmp
+
+# Data, model weights and run outputs
+data/
+NasalSeg/
+ToothFairy3*/
+nnunet_work/
+ollama_models/
+*.nii
+*.nii.gz
+*.nrrd
+*.mha
+*.dcm
+*.zip
+*.rar
+results/
+benchmarks/
+exports/
+records/
+operation_records/

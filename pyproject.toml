@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "geoagentseg"
+version = "0.1.0"
+description = "GeoAgentSeg: training-free medical image segmentation by constrained agentic selection (packages agentic_seg and sinus_vlm)"
+readme = "README.md"
+requires-python = ">=3.10"
+dynamic = ["dependencies"]
+
+[project.optional-dependencies]
+dicom = ["pydicom>=2.4"]      # CHAOS (DICOM folders); every other dataset works without it
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.packages.find]
+include = ["agentic_seg*", "sinus_vlm*"]
+
+[project.scripts]
+agentic-seg = "agentic_seg.cli:main"
+sinus-vlm = "sinus_vlm.cli:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

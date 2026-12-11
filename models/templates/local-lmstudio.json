@@ -1,0 +1,10 @@
+{
+  "provider": "lmstudio",
+  "api_format": "chat-completions",
+  "base_url": "http://127.0.0.1:1234/v1",
+  "model": "填写 LM Studio 中的模型名",
+  "json_mode": false,
+  "timeout": 600,
+  "max_images": 4,
+  "max_image_side": 1344
+}

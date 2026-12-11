@@ -1,0 +1,9 @@
+{
+  "api_key": "",
+  "base_url": "",
+  "model": "",
+  "json_mode": true,
+  "timeout": 180,
+  "provider": "openai",
+  "api_format": "chat-completions"
+}

@@ -1,0 +1,62 @@
+{
+  "name": "mr_brain_tumour_flair",
+  "title": "Brain MRI (FLAIR, skull-stripped): whole glioma with oedema",
+  "modality": "MR",
+  "material": "FLAIR-bright region",
+  "targets": [
+    {
+      "name": "whole_tumour",
+      "label": 1,
+      "structure": "brain_whole_tumour",
+      "max_parts": 3,
+      "description": "the WHOLE TUMOUR: the abnormal bright FLAIR signal of a glioma with its surrounding oedema, usually one large irregular region in one hemisphere. Select every candidate that belongs to it; not the thin bright rim at the brain surface or symmetric bright spots near the ventricles.",
+      "prior": {
+        "gates": {
+          "volume_ml": [
+            3.0,
+            null
+          ]
+        },
+        "score": {
+          "log_volume": 1.0,
+          "mean_hu": 0.005
+        }
+      }
+    }
+  ],
+  "window": {
+    "low": 560.0,
+    "high": 5000.0,
+    "calibrate": "percentile",
+    "tone": "bright"
+  },
+  "proposer": {
+    "operator": "basins",
+    "grid_mm": 1.5,
+    "core_mm": 4.0,
+    "merge_ratio": 0.7,
+    "min_ml": 0.5,
+    "max_ml": 400.0,
+    "min_extent_mm": 6.0,
+    "exterior": "none",
+    "max_candidates": 30,
+    "split_min_ml": 300,
+    "split_core_mm": 3.0,
+    "split_window": [
+      700.0,
+      5000.0
+    ]
+  },
+  "exclude": [
+    "the bright rim at the edge of the skull-stripped brain",
+    "normal periventricular signal",
+    "the choroid plexus"
+  ],
+  "primary_plane": "axial",
+  "display_window": [
+    0.0,
+    1200.0
+  ],
+  "view_note": "Axial FLAIR: cerebrospinal fluid is dark; a glioma with oedema is a bright, often finger-like region in the white matter of one hemisphere.",
+  "notes": "MSD Task01 BrainTumour, FLAIR. Rules tuned on BRATS_001, BRATS_154, BRATS_484. Two-level options: where the FLAIR window takes in the whole brain, the region is also offered cut with a stricter window into the bright tumour parts."
+}

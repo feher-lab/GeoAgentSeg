@@ -1,0 +1,95 @@
+{
+  "name": "xr_lungs",
+  "title": "Chest radiograph: right and left lung fields",
+  "modality": "XR",
+  "material": "dark (aerated) region",
+  "targets": [
+    {
+      "name": "lung_right",
+      "label": 1,
+      "structure": "lung_right",
+      "max_parts": 4,
+      "description": "the patient's RIGHT lung field, which is on the IMAGE LEFT in this frontal (PA) radiograph: the dark aerated area between the ribs on that side, from the apex down to the dome of the diaphragm. Ribs and vessels can split it into several candidates: select every candidate that is part of it.",
+      "prior": {
+        "gates": {
+          "x_mm": [
+            -160.0,
+            -25.0
+          ],
+          "volume_ml": [
+            3.0,
+            null
+          ],
+          "ap": [
+            0.2,
+            0.85
+          ]
+        },
+        "score": {
+          "log_volume": 1.0
+        },
+        "max_mirror_mm": 80.0,
+        "min_mirror_volume_ratio": 0.3
+      }
+    },
+    {
+      "name": "lung_left",
+      "label": 2,
+      "structure": "lung_left",
+      "max_parts": 4,
+      "description": "the patient's LEFT lung field, on the IMAGE RIGHT in this frontal radiograph: the dark aerated area beside the heart, from the apex down to the diaphragm. Select every candidate that is part of it.",
+      "prior": {
+        "gates": {
+          "x_mm": [
+            25.0,
+            160.0
+          ],
+          "volume_ml": [
+            3.0,
+            null
+          ],
+          "ap": [
+            0.2,
+            0.85
+          ]
+        },
+        "score": {
+          "log_volume": 1.0
+        },
+        "mirror_of": "lung_right",
+        "max_mirror_mm": 80.0,
+        "min_mirror_volume_ratio": 0.3
+      }
+    }
+  ],
+  "window": {
+    "low": 60.0,
+    "high": 430.0,
+    "calibrate": "percentile",
+    "tone": "dark"
+  },
+  "proposer": {
+    "operator": "basins",
+    "grid_mm": 1.5,
+    "core_mm": 10.0,
+    "merge_ratio": 0.5,
+    "min_ml": 0.5,
+    "max_ml": 60.0,
+    "min_extent_mm": 15.0,
+    "exterior": "none",
+    "max_candidates": 30
+  },
+  "exclude": [
+    "the air outside the patient",
+    "the trachea",
+    "the stomach gas bubble under the left diaphragm",
+    "the soft tissue of the shoulders and neck"
+  ],
+  "primary_plane": "image",
+  "display_window": [
+    0.0,
+    1000.0
+  ],
+  "view_note": "Frontal chest radiograph: the heart and mediastinum are the bright column in the middle; each lung is the dark field on one side of it, bounded by the ribs and the diaphragm.",
+  "notes": "Montgomery set (NLM). Rules tuned on MCUCXR_0001_0 and MCUCXR_0002_0; evaluate with --exclude for them."
+}

@@ -1,0 +1,9 @@
+{
+  "provider": "doubao",
+  "api_format": "chat-completions",
+  "base_url": "https://ark.cn-beijing.volces.com/api/v3",
+  "model": "填写视觉模型或接入点ID",
+  "api_key_file": "keys/doubao.txt",
+  "json_mode": false,
+  "timeout": 180
+}

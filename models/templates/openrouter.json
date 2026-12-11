@@ -1,0 +1,9 @@
+{
+  "provider": "openrouter",
+  "api_format": "chat-completions",
+  "base_url": "https://openrouter.ai/api/v1",
+  "model": "填写模型ID（如 厂商/模型）",
+  "api_key_file": "keys/openrouter.txt",
+  "json_mode": false,
+  "timeout": 240
+}

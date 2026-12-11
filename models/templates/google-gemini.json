@@ -1,0 +1,9 @@
+{
+  "provider": "google",
+  "api_format": "gemini-generate-content",
+  "base_url": "https://generativelanguage.googleapis.com/v1beta",
+  "model": "填写视觉模型ID",
+  "api_key_file": "keys/google.txt",
+  "json_mode": true,
+  "timeout": 180
+}

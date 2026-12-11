@@ -1,0 +1,10 @@
+{
+  "provider": "deepseek",
+  "api_format": "chat-completions",
+  "base_url": "https://api.deepseek.com",
+  "model": "deepseek-flash",
+  "api_key_file": "keys/deepseek.txt",
+  "json_mode": false,
+  "timeout": 900,
+  "extra_body": {"thinking": {"type": "enabled"}}
+}

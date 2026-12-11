@@ -1,0 +1,12 @@
+numpy>=1.26,<3
+scipy>=1.11,<2
+nibabel>=5.2,<6
+scikit-image>=0.23,<0.27
+Pillow>=10,<14
+trimesh>=4,<6
+plotly>=5,<8
+streamlit>=1.57,<2
+pytest>=8,<10
+langchain-core>=1.0,<2
+langgraph>=1.0,<2
+pydantic>=2.7,<3

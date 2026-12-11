@@ -1,0 +1,20 @@
+{
+  "name": "ct_covid_infection",
+  "title": "Chest CT: COVID-19 lung infection (ground-glass opacity and consolidation)",
+  "modality": "CT",
+  "material": "region of increased lung density",
+  "targets": [
+    {"name": "infection", "label": 3, "structure": "lung_infection", "max_parts": 8,
+     "description": "COVID-19 pneumonia INSIDE the lungs: hazy ground-glass opacities and denser consolidations, typically patchy, peripheral and in the lower lobes, often in both lungs. Select every candidate that is such an opacity; not blood vessels, the heart, the chest wall or the diaphragm.",
+     "prior": {"gates": {"volume_ml": [1.0, null], "lateral_mm": [30.0, null]},
+               "score": {"log_volume": 1.0}}}
+  ],
+  "window": {"low": -720.0, "high": -150.0},
+  "proposer": {"operator": "basins", "grid_mm": 2.0, "core_mm": 4.0, "merge_ratio": 0.7, "min_ml": 1.0, "max_ml": 1500.0,
+               "min_extent_mm": 8.0, "exterior": "envelope", "envelope_close_mm": 6.0, "max_candidates": 30},
+  "exclude": ["blood vessels", "the heart and mediastinum", "the chest wall, fat or muscle", "the liver or diaphragm", "partial-volume rims at the lung edge"],
+  "primary_plane": "axial",
+  "display_window": [-1250.0, 250.0],
+  "view_note": "Axial lung window: normal lung is nearly black, ground-glass opacity is a grey haze through which vessels are still visible, consolidation is white like soft tissue.",
+  "notes": "COVID-19-CT-Seg (20 cases; the 10 Radiopaedia cases are 8-bit lung-window images mapped back to HU). Rules tuned on coronacases_001 and radiopaedia_4_85506_1; evaluate with --exclude for them."
+}

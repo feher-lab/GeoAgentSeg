@@ -1,0 +1,67 @@
+{
+  "name": "mr_left_atrium",
+  "title": "Cardiac MRI (bright-blood 3D): left atrium",
+  "modality": "MR",
+  "material": "bright blood pool",
+  "targets": [
+    {
+      "name": "left_atrium",
+      "label": 1,
+      "structure": "left_atrium",
+      "max_parts": 3,
+      "description": "the LEFT ATRIUM: the bright blood-filled chamber at the BACK of the heart, just in front of the spine and the descending aorta, where the pulmonary veins enter. Select its body (and the stumps of the pulmonary veins if they are separate candidates), not the left ventricle, right atrium or aorta.",
+      "prior": {
+        "gates": {
+          "volume_ml": [
+            10.0,
+            250.0
+          ],
+          "lateral_mm": [
+            null,
+            30.0
+          ],
+          "si": [
+            0.3,
+            0.75
+          ]
+        },
+        "score": {
+          "log_volume": 1.0
+        }
+      }
+    }
+  ],
+  "window": {
+    "low": 800.0,
+    "high": 3000.0,
+    "calibrate": "percentile",
+    "tone": "bright"
+  },
+  "proposer": {
+    "operator": "basins",
+    "grid_mm": 2.0,
+    "core_mm": 7.0,
+    "merge_ratio": 0.9,
+    "min_ml": 2.0,
+    "max_ml": 600.0,
+    "min_extent_mm": 8.0,
+    "exterior": "none",
+    "max_candidates": 30,
+    "split_min_ml": 150,
+    "split_core_mm": 11.0
+  },
+  "exclude": [
+    "the left ventricle",
+    "the right atrium or right ventricle",
+    "the aorta",
+    "the pulmonary artery",
+    "bright fat"
+  ],
+  "primary_plane": "axial",
+  "display_window": [
+    0.0,
+    1100.0
+  ],
+  "view_note": "Axial landmarks: the spine is at the bottom of the image; the left atrium is the bright chamber directly in front of it, the descending aorta the round bright tube beside the spine.",
+  "notes": "MSD Task02 Heart. Rules tuned on la_003, la_017, la_021. Two-level options: joined blood pools are also offered cut with a larger core (the atrium separates from LV and aorta). The rules (default) are a weak baseline here."
+}

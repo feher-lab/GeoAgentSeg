@@ -1,0 +1,9 @@
+{
+  "provider": "qwen",
+  "api_format": "chat-completions",
+  "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+  "model": "填写视觉模型ID",
+  "api_key_file": "keys/qwen.txt",
+  "json_mode": true,
+  "timeout": 180
+}
