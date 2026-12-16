@@ -6,7 +6,7 @@
 
 **Segmentation by agentic selection: a training-free framework for medical image segmentation via constrained visual reasoning**
 
-Yao Gao, ..., Balazs Feher
+Yao Gao and Balazs Feher
 
 [Paper](#) · [Method](#method) · [Results](#results) · [Models](#model-compatibility) · [Data](#data) · [Code](#getting-started) · [Citation](#citation)
 
